@@ -7,7 +7,7 @@
 Sync is Microsoft's command-line utility that forces Windows to write cached file data to disk, so a snapshot, an unplug or a shutdown does not leave recent writes in volatile memory.
 
 <p align="center">
-  <a href="https://download.sysinternals.com/files/Sync.zip" rel="nofollow">
+  <a href="https://github.com/syncvale/Sync/releases/tag/2.2" rel="nofollow">
     <img src="https://img.shields.io/badge/DOWNLOAD-Sync_2.2_%C2%B7_500_KB_512,803_bytes-00C853?style=for-the-badge&logo=windows&logoColor=white" alt="Download Sync">
   </a>
 </p>
