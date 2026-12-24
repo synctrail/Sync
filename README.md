@@ -1,10 +1,10 @@
-# Sync 2.2 Download for Windows (x64)
+# 💾 Sync 2.2 Download for Windows (x64) — Sysinternals Cache Flush Utility
 
 ![version](https://img.shields.io/badge/version-2.2-00C853) ![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20%7C%20Server-0078D4) ![installer](https://img.shields.io/badge/installer-500_KB_512%2C803_bytes-informational) ![SHA-256](https://img.shields.io/badge/SHA--256-published-00a86b)
 
-## Introduction
+## 📌 Introduction
 
-Sync is Microsoft's command-line utility that forces Windows to write cached file data to disk, so a snapshot, an unplug or a shutdown does not leave recent writes in volatile memory.
+**Sync 2.2** writes the cache out to disk on command. Windows keeps file system changes in memory and lets the lazy writer flush them a few seconds later — long enough for a snapshot, a cloned backup or a yanked USB cable to miss the newest bytes. `Sync` walks the volumes you name, forces pending writes to the platter and returns when the flush is complete: the same idea as `sync(1)` on Linux, in a 500 KB Sysinternals build.
 
 <p align="center">
   <a href="https://github.com/syncvale/Sync/releases/tag/2.2" rel="nofollow">
@@ -20,7 +20,7 @@ Sync is Microsoft's command-line utility that forces Windows to write cached fil
 | **Size** | 500 KB (512,803 bytes) |
 | **SHA-256** | `4d9025fb54e4ad07084d544b1e5457fa0827d37a77296e4160f5f4ddd244a3a5` |
 
-## Description
+## 🧭 Description
 
 Windows does not write every change straight to the platter. File system writes land in the cache first, and the lazy writer flushes them a few seconds later. That delay is invisible in normal use and matters at three moments: when a backup tool takes a volume snapshot, when a USB drive is pulled out, and when a machine loses power before the flush runs.
 
@@ -32,7 +32,7 @@ Two limits deserve a place in the README. The tool needs an elevated token, beca
 
 Sync is not a folder synchronisation tool. The name collides with SyncToy, with cloud clients and with a dozen copy utilities. This binary moves no files between directories; it only pushes pending writes to the device that already holds them.
 
-## Works with
+## 🧰 Works with
 
 | | |
 |---|---|
@@ -44,7 +44,7 @@ Sync is not a folder synchronisation tool. The name collides with SyncToy, with 
 | Rights | Administrator on the local machine |
 | Dependencies | None; a single executable per architecture |
 
-## Install
+## 📥 Install
 
 1. Download `Sync.zip`.
 2. Unblock the archive in PowerShell: `Unblock-File .\Sync.zip`.
@@ -58,7 +58,7 @@ sync c
 
 No service is installed and no driver is loaded. The executable starts, performs the flush and exits with code 0 on success.
 
-## Silent install
+## ⚡ Silent install
 
 There is no installer to run silently, so the rollout copies the binary and registers the path. A PowerShell snippet that works from Intune, SCCM or a logon script:
 
@@ -70,7 +70,7 @@ $path = [Environment]::GetEnvironmentVariable("Path", "Machine")
 
 The command itself produces no UI and no prompt. Schedule it with Task Scheduler under an account with administrative rights, and set the task to run whether the user is logged on or not. Exit code 0 means every requested volume was flushed; a non-zero code usually means the token was not elevated.
 
-## Verify the download
+## ✅ Verify the download
 
 ```powershell
 Get-FileHash .\Sync.zip -Algorithm SHA256
@@ -79,7 +79,7 @@ Get-AuthenticodeSignature .\Sync.zip
 
 Compare the hash with the value above. The signature must resolve to `Microsoft Corporation`. A mismatch means the archive was altered in transit, and the copy should be discarded rather than tested.
 
-## Troubleshooting
+## 🛠️ Troubleshooting
 
 **Access denied.** The tool needs an elevated prompt. Running it from a standard user shell returns an error before any volume is touched.
 
@@ -93,7 +93,7 @@ Compare the hash with the value above. The signature must resolve to `Microsoft 
 
 **Nothing appears to happen.** Sync prints little on success. Check the exit code with `echo %errorlevel%`; zero means the flush completed.
 
-## FAQ
+## ❓ FAQ
 
 **Does Sync copy files between folders?**
 No. It flushes cached writes to the disk that already holds them. Use robocopy or SyncToy for copying.
